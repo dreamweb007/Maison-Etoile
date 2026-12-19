@@ -1,0 +1,564 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Maison Étoile - An elevated fine dining experience. Discover exquisite food, warm hospitality and unforgettable moments.">
+<title>Maison Étoile | Fine Dining</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream:#FAF8F5;
+  --dark:#241C18;
+  --brown:#49352B;
+  --terra:#B65D42;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--dark);
+  font-family:'Plus Jakarta Sans',sans-serif;
+  line-height:1.7;
+}
+h1,h2,h3,.serif {
+  font-family:'Cormorant Garamond',serif;
+  line-height:1.05;
+}
+.container { width:min(1120px,90%); margin:auto; }
+.section { padding:100px 0; }
+.eyebrow {
+  color:var(--terra);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+.btn {
+  display:inline-block;
+  padding:14px 24px;
+  background:var(--terra);
+  color:white;
+  text-decoration:none;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1px;
+  transition:.3s;
+  border:1px solid var(--terra);
+  cursor:pointer;
+}
+.btn:hover { background:var(--brown); border-color:var(--brown); }
+.btn-outline { background:transparent; color:var(--dark); border-color:#b9a99b; }
+.btn-outline:hover { color:white; }
+img { width:100%; display:block; object-fit:cover; }
+.reveal { opacity:0; transform:translateY(25px); transition:opacity .7s,transform .7s; }
+.reveal.show { opacity:1; transform:translateY(0); }
+
+/* HEADER */
+header {
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(250,248,245,.94);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid #e9e1d8;
+}
+.nav {
+  min-height:78px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.logo {
+  font-family:'Cormorant Garamond',serif;
+  font-size:27px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+.logo span { color:var(--terra); }
+.nav-links { display:flex; gap:30px; align-items:center; }
+.nav-links a {
+  text-decoration:none;
+  color:var(--dark);
+  font-size:11px;
+  font-weight:600;
+}
+.menu-btn {
+  display:none;
+  background:none;
+  border:0;
+  font-size:25px;
+  cursor:pointer;
+}
+
+/* HERO */
+.hero { padding:65px 0 90px; }
+.hero-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:65px;
+}
+.hero h1 { font-size:clamp(55px,7vw,88px); margin:18px 0; }
+.hero h1 em { color:var(--terra); font-weight:400; }
+.hero-copy { color:#75665d; font-size:14px; max-width:430px; }
+.hero-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:30px; }
+.hero-image { position:relative; }
+.hero-image img { height:510px; border-radius:150px 150px 12px 12px; }
+.floating {
+  position:absolute;
+  bottom:25px;
+  left:-30px;
+  background:white;
+  padding:17px 22px;
+  box-shadow:0 10px 35px #0001;
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+/* STATS */
+.stats { background:#EFE9E1; padding:35px 0; }
+.stats-grid { display:grid; grid-template-columns:repeat(4,1fr); text-align:center; }
+.stat { border-right:1px solid #d4c9bd; }
+.stat:last-child { border:0; }
+.stat strong { display:block; font-family:'Cormorant Garamond'; font-size:34px; }
+.stat span { font-size:10px; letter-spacing:1px; color:#76675d; }
+
+/* ABOUT */
+.about-grid { display:grid; grid-template-columns:1fr 1fr; gap:75px; align-items:center; }
+.about-img { height:490px; }
+.about-copy h2,.section-heading h2 { font-size:clamp(42px,5vw,62px); margin:15px 0; }
+.about-copy p { color:#76675d; font-size:13px; }
+.checks { list-style:none; padding:0; margin:25px 0; }
+.checks li { margin:12px 0; font-size:12px; }
+.checks li::before { content:'✓'; color:var(--terra); margin-right:12px; font-weight:bold; }
+
+/* SERVICES */
+.services { background:#F0EBE4; }
+.section-heading { text-align:center; max-width:600px; margin:0 auto 45px; }
+.section-heading p { color:#76675d; font-size:13px; }
+.service-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.service-card {
+  background:var(--cream);
+  padding:30px 25px;
+  border:1px solid #e5ddd3;
+  transition:.3s;
+}
+.service-card:hover { transform:translateY(-7px); box-shadow:0 15px 35px #0000000d; }
+.number { font-size:10px; color:var(--terra); letter-spacing:2px; font-weight:bold; }
+.service-card h3 { font-size:29px; margin:16px 0 8px; }
+.service-card p { font-size:12px; color:#76675d; min-height:60px; }
+.price { font-weight:700; color:var(--terra); font-size:14px; }
+
+/* GALLERY */
+.gallery-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; }
+.gallery-item { overflow:hidden; position:relative; }
+.gallery-item img { height:280px; transition:.5s; }
+.gallery-item:hover img { transform:scale(1.06); }
+.gallery-item span {
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  padding:35px 15px 12px;
+  color:white;
+  background:linear-gradient(transparent,#0009);
+  font-family:'Cormorant Garamond';
+  font-size:22px;
+}
+
+/* TESTIMONIALS */
+.reviews { background:#EFE9E1; }
+.review-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.review {
+  background:var(--cream);
+  padding:28px;
+  border:1px solid #e4dcd2;
+}
+.stars { color:var(--terra); letter-spacing:3px; }
+.review p { font-family:'Cormorant Garamond'; font-size:22px; line-height:1.4; }
+.review small { color:#76675d; font-size:10px; }
+
+/* BOOKING */
+.booking { background:var(--brown); color:white; }
+.booking-grid { display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center; }
+.booking h2 { font-size:60px; margin:15px 0; }
+.booking-copy { color:#ded2c8; font-size:13px; }
+.booking-details { margin-top:30px; font-size:12px; line-height:2.4; color:#e3d8ce; }
+.booking-form { background:var(--cream); color:var(--dark); padding:35px; border-radius:12px; }
+.booking-form h3 { font-size:34px; margin:0 0 20px; }
+.booking-form label { display:block; font-size:10px; font-weight:700; margin:12px 0 5px; }
+.booking-form input,.booking-form select {
+  width:100%;
+  padding:12px;
+  border:1px solid #ddd3c9;
+  background:white;
+  font:inherit;
+  font-size:12px;
+  outline-color:var(--terra);
+}
+.booking-form .btn { width:100%; margin-top:20px; }
+
+/* FOOTER */
+footer { background:#191411; color:#e9dfd6; padding:40px 0; }
+.footer-grid { display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
+footer p { color:#a99a8e; font-size:11px; }
+footer a { color:#e9dfd6; text-decoration:none; font-size:11px; margin-left:18px; }
+.whatsapp {
+  position:fixed;
+  right:22px;
+  bottom:22px;
+  z-index:15;
+  background:#267b53;
+  color:white;
+  border-radius:50%;
+  width:52px;
+  height:52px;
+  display:grid;
+  place-items:center;
+  text-decoration:none;
+  font-size:22px;
+  box-shadow:0 5px 20px #0003;
+}
+
+@media(max-width:760px) {
+  .section { padding:75px 0; }
+  .menu-btn { display:block; }
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:78px;
+    left:0;
+    right:0;
+    padding:25px;
+    background:var(--cream);
+    flex-direction:column;
+    align-items:flex-start;
+    border-bottom:1px solid #ddd;
+  }
+  .nav-links.open { display:flex; }
+  .nav-links .btn { width:100%; text-align:center; }
+  .hero-grid,.about-grid,.booking-grid { grid-template-columns:1fr; gap:35px; }
+  .hero { padding-top:40px; }
+  .hero-image img { height:390px; }
+  .floating { left:0; }
+  .stats-grid { grid-template-columns:repeat(2,1fr); gap:25px; }
+  .stat:nth-child(2) { border:0; }
+  .service-grid,.review-grid { grid-template-columns:1fr; }
+  .gallery-grid { grid-template-columns:repeat(2,1fr); }
+  .gallery-item img { height:190px; }
+  .booking h2 { font-size:48px; }
+  .booking-form { padding:25px 20px; }
+}
+@media(max-width:390px) {
+  .gallery-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="container nav">
+    <a class="logo" href="#home" style="text-decoration:none;color:inherit">
+      Maison <span>Étoile.</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">HOME</a>
+      <a href="#about">OUR STORY</a>
+      <a href="#menu">MENU</a>
+      <a href="#gallery">GALLERY</a>
+      <a href="#booking" class="btn">RESERVE A TABLE</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div class="reveal">
+      <span class="eyebrow">A FINE DINING EXPERIENCE</span>
+      <h1>Where every<br>meal becomes<br><em>a memory.</em></h1>
+      <p class="hero-copy">Discover thoughtful flavours, beautiful presentation and warm hospitality. An unforgettable dining experience awaits at Maison Étoile.</p>
+      <div class="hero-actions">
+        <a href="#booking" class="btn">RESERVE YOUR TABLE</a>
+        <a href="#menu" class="btn btn-outline">EXPLORE OUR MENU</a>
+      </div>
+    </div>
+    <div class="hero-image reveal">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1100&q=85" alt="Elegant gourmet fine dining presentation">
+      <div class="floating">✦ AN EVENING TO REMEMBER</div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="container stats-grid">
+    <div class="stat"><strong>12+</strong><span>CURATED SIGNATURE DISHES</span></div>
+    <div class="stat"><strong>4.9/5</strong><span>GUEST EXPERIENCE</span></div>
+    <div class="stat"><strong>100%</strong><span>FRESH INGREDIENTS</span></div>
+    <div class="stat"><strong>5★</strong><span>PERSONAL HOSPITALITY</span></div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container about-grid">
+    <div class="reveal">
+      <img class="about-img" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=85" alt="Warm and inviting restaurant interior">
+    </div>
+    <div class="about-copy reveal">
+      <span class="eyebrow">THE MAISON EXPERIENCE</span>
+      <h2>More than dining.<br>A feeling to remember.</h2>
+      <p>At Maison Étoile, we believe the best meals are about more than what is on the plate. They are about the people, the atmosphere and the moments shared around the table.</p>
+      <ul class="checks">
+        <li>Thoughtfully selected fresh ingredients</li>
+        <li>Beautifully crafted seasonal dishes</li>
+        <li>Warm and attentive hospitality</li>
+      </ul>
+      <a href="#menu" class="btn">DISCOVER OUR MENU</a>
+    </div>
+  </div>
+</section>
+
+<section class="section services" id="menu">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="eyebrow">A TASTE OF MAISON</span>
+      <h2>Our Signature Menu</h2>
+      <p>Discover thoughtfully prepared favourites, made to turn an ordinary meal into a special occasion.</p>
+    </div>
+    <div class="service-grid">
+      <article class="service-card reveal">
+        <span class="number">01 / STARTERS</span>
+        <h3>Truffle Mushroom Toast</h3>
+        <p>Golden toasted sourdough topped with creamy mushrooms and delicate herbs.</p>
+        <span class="price">Starting at ₹399</span>
+      </article>
+      <article class="service-card reveal">
+        <span class="number">02 / MAINS</span>
+        <h3>Garden Herb Pasta</h3>
+        <p>Freshly prepared pasta with garden herbs and a rich signature sauce.</p>
+        <span class="price">Starting at ₹649</span>
+      </article>
+      <article class="service-card reveal">
+        <span class="number">03 / MAINS</span>
+        <h3>Royal Paneer Plate</h3>
+        <p>Delicately spiced paneer served with fragrant rice and seasonal sides.</p>
+        <span class="price">Starting at ₹599</span>
+      </article>
+      <article class="service-card reveal">
+        <span class="number">04 / DESSERTS</span>
+        <h3>Chocolate Fondant</h3>
+        <p>A warm chocolate dessert with a soft centre and elegant finishing.</p>
+        <span class="price">Starting at ₹349</span>
+      </article>
+      <article class="service-card reveal">
+        <span class="number">05 / BEVERAGES</span>
+        <h3>Signature Mocktails</h3>
+        <p>Refreshing handcrafted blends with bright fruit and botanical notes.</p>
+        <span class="price">Starting at ₹249</span>
+      </article>
+      <article class="service-card reveal">
+        <span class="number">06 / EXPERIENCES</span>
+        <h3>Celebration Dining</h3>
+        <p>A thoughtfully arranged table for birthdays, anniversaries and special evenings.</p>
+        <span class="price">Starting at ₹1,999</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="gallery">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="eyebrow">A VISUAL TASTE</span>
+      <h2>Moments at Maison</h2>
+      <p>A glimpse into the flavours, details and atmosphere that make every visit special.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item reveal">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=700&q=80" alt="Beautifully prepared meal">
+        <span>Crafted with care</span>
+      </div>
+      <div class="gallery-item reveal">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1515003197210-e0cd7184f8b5?auto=format&fit=crop&w=700&q=80" alt="Elegant food presentation">
+        <span>Flavours to savour</span>
+      </div>
+      <div class="gallery-item reveal">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=80" alt="Restaurant interior">
+        <span>Warm surroundings</span>
+      </div>
+      <div class="gallery-item reveal">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=700&q=80" alt="Signature cuisine">
+        <span>Made to delight</span>
+      </div>
+      <div class="gallery-item reveal">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=700&q=80" alt="Fresh ingredients">
+        <span>Fresh ingredients</span>
+      </div>
+      <div class="gallery-item reveal">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=700&q=80" alt="Delicious dessert">
+        <span>Sweet endings</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section reviews">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="eyebrow">KIND WORDS</span>
+      <h2>Experiences Worth Sharing</h2>
+      <p>Sample testimonial designs for this restaurant concept.</p>
+    </div>
+    <div class="review-grid">
+      <article class="review reveal">
+        <div class="stars">★★★★★</div>
+        <p>"The atmosphere was beautiful and every detail felt thoughtfully planned. A lovely evening."</p>
+        <strong>Priya S.</strong><br><small>DINING EXPERIENCE · DEMO REVIEW</small>
+      </article>
+      <article class="review reveal">
+        <div class="stars">★★★★★</div>
+        <p>"A wonderful place for a special celebration. The food presentation was absolutely lovely."</p>
+        <strong>Rahul M.</strong><br><small>CELEBRATION DINING · DEMO REVIEW</small>
+      </article>
+      <article class="review reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Warm hospitality, a relaxing setting and a memorable meal. Would love to visit again."</p>
+        <strong>Ananya K.</strong><br><small>DINING EXPERIENCE · DEMO REVIEW</small>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section booking" id="booking">
+  <div class="container booking-grid">
+    <div class="reveal">
+      <span class="eyebrow" style="color:#e6a68d">YOUR TABLE AWAITS</span>
+      <h2>Make it an evening to remember.</h2>
+      <p class="booking-copy">Planning a dinner date, a family gathering or a special celebration? Let us help you make it memorable.</p>
+      <div class="booking-details">
+        ✦ Reservations by appointment<br>
+        ✦ Lunch & dinner experiences<br>
+        ✦ Special celebration arrangements
+      </div>
+    </div>
+    <form class="booking-form reveal" id="bookingForm">
+      <h3>Reserve Your Table</h3>
+      <label for="name">YOUR NAME</label>
+      <input id="name" name="name" type="text" placeholder="Enter your full name" required>
+      <label for="phone">PHONE NUMBER</label>
+      <input id="phone" name="phone" type="tel" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" required>
+      <label for="service">DINING EXPERIENCE</label>
+      <select id="service" name="service" required>
+        <option value="">Choose an experience</option>
+        <option>Regular Dining</option>
+        <option>Celebration Dining</option>
+        <option>Family Gathering</option>
+        <option>Special Occasion</option>
+      </select>
+      <label for="date">PREFERRED DATE</label>
+      <input id="date" name="date" type="date" required>
+      <label for="guests">NUMBER OF GUESTS</label>
+      <select id="guests" name="guests">
+        <option>1-2 Guests</option>
+        <option>3-4 Guests</option>
+        <option>5-6 Guests</option>
+        <option>7+ Guests</option>
+      </select>
+      <button type="submit" class="btn">REQUEST MY RESERVATION →</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <div class="logo">Maison <span>Étoile.</span></div>
+      <p>Thoughtful dining. Beautiful moments.</p>
+    </div>
+    <div>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#booking">Reservations</a>
+    </div>
+    <p>© 2026 Maison Étoile. Demo concept.</p>
+  </div>
+</footer>
+
+<a class="whatsapp" href="#booking" aria-label="Book a table">✆</a>
+
+<script>
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+
+menuBtn.addEventListener('click', () => {
+  const isOpen = navLinks.classList.toggle('open');
+  menuBtn.textContent = isOpen ? '✕' : '☰';
+  menuBtn.setAttribute('aria-expanded', String(isOpen));
+});
+
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuBtn.textContent = '☰';
+    menuBtn.setAttribute('aria-expanded', 'false');
+  });
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12});
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+const dateInput = document.getElementById('date');
+const today = new Date();
+const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+  .toISOString().split('T')[0];
+dateInput.min = localToday;
+
+document.getElementById('bookingForm').addEventListener('submit', event => {
+  event.preventDefault();
+
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const service = document.getElementById('service').value;
+  const date = document.getElementById('date').value;
+  const guests = document.getElementById('guests').value;
+
+  if (!/^[0-9]{10}$/.test(phone)) {
+    alert('Please enter a valid 10-digit phone number.');
+    return;
+  }
+
+  const message =
+    `Hello Maison Étoile!%0A` +
+    `I would like to request a table reservation.%0A` +
+    `Name: ${encodeURIComponent(name)}%0A` +
+    `Phone: ${encodeURIComponent(phone)}%0A` +
+    `Experience: ${encodeURIComponent(service)}%0A` +
+    `Date: ${encodeURIComponent(date)}%0A` +
+    `Guests: ${encodeURIComponent(guests)}`;
+
+  // Demo mode: no real booking is sent until the restaurant's number is configured.
+  alert('Demo reservation received! Connect the restaurant WhatsApp number to activate real booking.');
+  console.log('Demo reservation message:', decodeURIComponent(message));
+});
+</script>
+</body>
+</html>
